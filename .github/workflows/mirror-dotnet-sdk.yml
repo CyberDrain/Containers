@@ -7,8 +7,8 @@ name: "Mirror: dotnet/sdk → GHCR"
 
 on:
   schedule:
-    # Weekly, Monday 06:00 UTC — picks up the monthly .NET patch releases.
-    - cron: "0 6 * * 1"
+    # Daily 06:00 UTC, so a .NET Patch Tuesday release reaches the mirror the next morning.
+    - cron: "0 6 * * *"
   workflow_dispatch:
   push:
     branches: [main]

@@ -52,7 +52,7 @@ Each image has its own workflow:
 - [`.github/workflows/mirror-dotnet-aspnet-distroless.yml`](.github/workflows/mirror-dotnet-aspnet-distroless.yml)
 - [`.github/workflows/mirror-alpine.yml`](.github/workflows/mirror-alpine.yml)
 
-Each runs weekly (Monday 06:00 UTC), on demand (`workflow_dispatch`), and when
+Each runs daily (06:00 UTC), on demand (`workflow_dispatch`), and when
 its own workflow file changes. They authenticate to GHCR with the default
 `GITHUB_TOKEN` (`packages: write`) and use `docker buildx imagetools create` to
 copy the full multi-arch manifest (amd64 + arm64) straight between registries —
@@ -85,7 +85,7 @@ availability the mirror exists to provide. So instead of gating, each run:
 
 Note that .NET SDK images in particular carry `HIGH` findings in Microsoft's
 bundled dev tooling (`dotnet-format`, MSBuild, F#) — these clear when Microsoft
-ships a new SDK patch tag, which the weekly mirror picks up automatically.
+ships a new SDK patch tag, which the daily mirror picks up automatically.
 
 The scan runs on the runner's native architecture (`linux/amd64`); the full
 multi-arch manifest is still what gets mirrored. To change what's reported —

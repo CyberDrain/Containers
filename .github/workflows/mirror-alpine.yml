@@ -8,8 +8,8 @@ name: "Mirror: library/alpine → GHCR"
 
 on:
   schedule:
-    # Weekly, Monday 06:00 UTC — picks up Alpine patch releases.
-    - cron: "0 6 * * 1"
+    # Daily 06:00 UTC — picks up Alpine patch releases the next morning.
+    - cron: "0 6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
